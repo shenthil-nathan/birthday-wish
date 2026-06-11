@@ -1,0 +1,306 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <title>BTS Birthday Surprise 💜</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #7b2cbf, #ffb3c6);
+        min-height: 100vh;
+        overflow: hidden;
+        color: white;
+      }
+
+      .page {
+        display: none;
+        height: 100vh;
+        padding: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        animation: fade 1s;
+      }
+
+      .active {
+        display: flex;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        margin-bottom: 20px;
+      }
+
+      input {
+        padding: 15px;
+        border: none;
+        border-radius: 30px;
+        width: 280px;
+        font-size: 18px;
+        text-align: center;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 14px 28px;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .member-img {
+        width: 85%;
+        max-width: 420px;
+        border-radius: 25px;
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+      }
+
+      .message {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        max-width: 700px;
+        line-height: 1.6;
+      }
+
+      .member-btn {
+        margin-top: 25px;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        max-width: 700px;
+      }
+
+      .gallery img {
+        width: 100%;
+        border-radius: 15px;
+      }
+
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        animation: fall 4s linear forwards;
+      }
+
+      @keyframes fall {
+        from {
+          transform: translateY(-100px);
+        }
+        to {
+          transform: translateY(100vh);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Welcome -->
+
+    <div class="page active" id="welcome">
+      <h1>💜 BTS Birthday Surprise 💜</h1>
+
+      <input id="friendName" placeholder="Enter Birthday Girl Name" />
+
+      <button onclick="startSurprise()">Start Surprise 🎁</button>
+    </div>
+
+    <!-- RM -->
+
+    <div class="page">
+      <h1>💜 RM Wishes You 💜</h1>
+
+      <img src="images/rm.jpg" class="member-img" />
+
+      <div class="message" id="rmMsg"></div>
+
+      <button onclick="nextPage()">Meet Jin ➜</button>
+    </div>
+
+    <!-- Jin -->
+
+    <div class="page">
+      <h1>🍀 Jin Wishes You 🍀</h1>
+
+      <img src="images/jin.jpg" class="member-img" />
+
+      <div class="message" id="jinMsg"></div>
+
+      <button onclick="nextPage()">Meet Suga ➜</button>
+    </div>
+
+    <!-- Suga -->
+
+    <div class="page">
+      <h1>😎 Suga Wishes You 😎</h1>
+
+      <img src="images/suga.jpg" class="member-img" />
+
+      <div class="message" id="sugaMsg"></div>
+
+      <button onclick="nextPage()">Meet J-Hope ➜</button>
+    </div>
+
+    <!-- Jhope -->
+
+    <div class="page">
+      <h1>☀️ J-Hope Wishes You ☀️</h1>
+
+      <img src="images/jhope.jpg" class="member-img" />
+
+      <div class="message" id="hopeMsg"></div>
+
+      <button onclick="nextPage()">Meet Jimin ➜</button>
+    </div>
+
+    <!-- Jimin -->
+
+    <div class="page">
+      <h1>✨ Jimin Wishes You ✨</h1>
+
+      <img src="images/jimin.jpg" class="member-img" />
+
+      <div class="message" id="jiminMsg"></div>
+
+      <button onclick="nextPage()">Meet V ➜</button>
+    </div>
+
+    <!-- V -->
+
+    <div class="page">
+      <h1>💫 V Wishes You 💫</h1>
+
+      <img src="images/v.jpg" class="member-img" />
+
+      <div class="message" id="vMsg"></div>
+
+      <button onclick="nextPage()">Meet Jungkook ➜</button>
+    </div>
+
+    <!-- Jungkook -->
+
+    <div class="page">
+      <h1>💖 Jungkook Wishes You 💖</h1>
+
+      <img src="images/jungkook.jpg" class="member-img" />
+
+      <div class="message" id="jkMsg"></div>
+
+      <button onclick="nextPage()">Final Surprise 🎉</button>
+    </div>
+
+    <!-- Final -->
+
+    <div class="page" id="final">
+      <h1 id="finalTitle"></h1>
+
+      <div class="gallery">
+        <img src="images/rm.jpg" />
+        <img src="images/jin.jpg" />
+        <img src="images/suga.jpg" />
+        <img src="images/jhope.jpg" />
+        <img src="images/jimin.jpg" />
+        <img src="images/v.jpg" />
+        <img src="images/jungkook.jpg" />
+      </div>
+
+      <h2 style="margin-top: 25px">
+        💜 BTS and ARMY wish you an amazing birthday! 💜
+      </h2>
+    </div>
+
+    <script>
+      let current = 0;
+      let pages = document.querySelectorAll(".page");
+
+      function startSurprise() {
+        let name = document.getElementById("friendName").value;
+
+        if (name === "") {
+          alert("Enter a name");
+          return;
+        }
+
+        document.getElementById("rmMsg").innerHTML =
+          `Happy Birthday ${name}! Keep dreaming big and never stop believing in yourself.`;
+
+        document.getElementById("jinMsg").innerHTML =
+          `${name}, may your day be filled with smiles, laughter and lots of cake.`;
+
+        document.getElementById("sugaMsg").innerHTML =
+          `${name}, stay cool, confident and enjoy every moment.`;
+
+        document.getElementById("hopeMsg").innerHTML =
+          `${name}, keep spreading happiness wherever you go.`;
+
+        document.getElementById("jiminMsg").innerHTML =
+          `${name}, you deserve all the love and happiness in the world today.`;
+
+        document.getElementById("vMsg").innerHTML =
+          `${name}, have a magical birthday full of unforgettable memories.`;
+
+        document.getElementById("jkMsg").innerHTML =
+          `${name}, keep being awesome and enjoy your special day.`;
+
+        document.getElementById("finalTitle").innerHTML =
+          `🎉 Happy Birthday ${name}! 🎉`;
+
+        nextPage();
+      }
+
+      function nextPage() {
+        pages[current].classList.remove("active");
+
+        current++;
+
+        pages[current].classList.add("active");
+
+        if (current === pages.length - 1) {
+          confetti();
+        }
+      }
+
+      function confetti() {
+        for (let i = 0; i < 150; i++) {
+          let c = document.createElement("div");
+
+          c.className = "confetti";
+
+          c.style.left = Math.random() * 100 + "vw";
+
+          c.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+
+          c.style.animationDuration = 2 + Math.random() * 3 + "s";
+
+          document.body.appendChild(c);
+
+          setTimeout(() => {
+            c.remove();
+          }, 5000);
+        }
+      }
+    </script>
+  </body>
+</html>
